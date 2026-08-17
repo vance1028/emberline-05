@@ -417,7 +417,7 @@ func (s *Service) ListWorkOrders(filterType string) []*domain.WorkOrder {
 			out = append(out, wo.Clone())
 		}
 	})
-	sort.Slice(out, func(i, j int) bool { return out[i].CreatedAt.After(out[j].CreatedAt) })
+	sort.Slice(out, func(i, j int) bool { return out[i].CreatedAt.Before(out[j].CreatedAt) })
 	return out
 }
 
